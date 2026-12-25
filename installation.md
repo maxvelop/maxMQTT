@@ -184,6 +184,12 @@ services:
 
 Jede freigegebene Version bleibt unter ihrem genauen Tag abrufbar.
 
+### Immer die neueste Version
+Der Tag `latest` zeigt auf die jeweils neueste Version, auch über eine Hauptversion hinweg. Wer ihn
+im selben Eintrag setzt (`image: "ghcr.io/maxvelop/maxmqtt:latest"`), bekommt mit `docker compose
+pull` auch eine neue Hauptversion — ohne deren neue `compose.yml`. Vor einer solchen Aktualisierung
+lohnt der Blick in [changelog.md](changelog.md).
+
 ### Zurück zu einer früheren Version
 Denselben Eintrag mit der früheren Version setzen, dann `docker compose up -d`. Ob eine Version
 die Datenbank so verändert, dass die frühere sie nicht mehr liest, steht im Changelog der Version.
