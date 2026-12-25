@@ -168,10 +168,11 @@ docker compose pull
 docker compose up -d
 ```
 
-Die `compose.yml` nennt den Tag `8`: er folgt jeder Version der Hauptversion 8. Datenbank und
-Schlüssel bleiben in ihren Volumes. Eine neue Hauptversion bekommt eine neue `compose.yml`; was sie
-verlangt, steht in [changelog.md](changelog.md). Offene Browser-Tabs nach einer Aktualisierung
-einmal neu laden.
+Die `compose.yml` nennt den Tag `latest`: er zeigt auf die jeweils neueste Version, auch über eine
+Hauptversion hinweg. Datenbank und Schlüssel bleiben in ihren Volumes. Was eine neue Hauptversion
+verlangt — etwa eine neue `compose.yml` —, steht in [changelog.md](changelog.md): vor dem
+Aktualisieren lohnt der Blick dorthin. Offene Browser-Tabs nach einer Aktualisierung einmal neu
+laden.
 
 ### Bei einer Version bleiben
 Eine `compose.override.yml` neben der `compose.yml`:
@@ -182,13 +183,9 @@ services:
     image: "ghcr.io/maxvelop/maxmqtt:8.0.0"
 ```
 
-Jede freigegebene Version bleibt unter ihrem genauen Tag abrufbar.
-
-### Immer die neueste Version
-Der Tag `latest` zeigt auf die jeweils neueste Version, auch über eine Hauptversion hinweg. Wer ihn
-im selben Eintrag setzt (`image: "ghcr.io/maxvelop/maxmqtt:latest"`), bekommt mit `docker compose
-pull` auch eine neue Hauptversion — ohne deren neue `compose.yml`. Vor einer solchen Aktualisierung
-lohnt der Blick in [changelog.md](changelog.md).
+Jede freigegebene Version bleibt unter ihrem genauen Tag abrufbar. Der Tag der Hauptversion
+(`ghcr.io/maxvelop/maxmqtt:8`) im selben Eintrag folgt jeder Version der Hauptversion 8 und nimmt
+eine neue Hauptversion nicht von selbst.
 
 ### Zurück zu einer früheren Version
 Denselben Eintrag mit der früheren Version setzen, dann `docker compose up -d`. Ob eine Version

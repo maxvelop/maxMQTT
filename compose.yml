@@ -1,9 +1,9 @@
 # maxmqtt — Compose-Datei. Anleitung: installation.md.
 #
 # Das Image ist öffentlich, für x86_64 und arm64; es braucht kein Konto und kein Token.
-# Der Tag `8` folgt jeder freigegebenen Version der Hauptversion 8; `:8.0.0` bleibt bei genau dieser.
-# Diese Datei bleibt, wie sie ist: Eigenes und ein festgelegter Tag stehen in einer
-# compose.override.yml daneben (installation.md, „Bei einer Version bleiben").
+# Der Tag `latest` folgt jeder freigegebenen Version; `:8` bleibt in der Hauptversion 8, `:8.0.0`
+# bei genau dieser. Diese Datei bleibt, wie sie ist: Eigenes und ein festgelegter Tag stehen in
+# einer compose.override.yml daneben (installation.md, „Bei einer Version bleiben").
 # Zwei Werte lassen sich in einer Datei .env neben dieser Datei setzen:
 #   MAXMQTT_PORT=3000       (Port der Oberfläche auf diesem Rechner; ohne Zeile 3000)
 #   TZ=Europe/Berlin        (Zeitzone; ohne Zeile Europe/Berlin)
@@ -12,7 +12,7 @@
 name: maxmqtt
 services:
   maxmqtt:
-    image: "ghcr.io/maxvelop/maxmqtt:8"
+    image: "ghcr.io/maxvelop/maxmqtt:latest"
     container_name: maxmqtt
     restart: always
     environment:
