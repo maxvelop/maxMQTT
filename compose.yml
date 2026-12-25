@@ -1,0 +1,44 @@
+# maxmqtt — Compose-Datei. Anleitung: installation.md.
+#
+# Das Image ist öffentlich, für x86_64 und arm64; es braucht kein Konto und kein Token.
+# Der Tag `8` folgt jeder freigegebenen Version der Hauptversion 8; `:8.0.0` bleibt bei genau dieser.
+# Diese Datei bleibt, wie sie ist: Eigenes und ein festgelegter Tag stehen in einer
+# compose.override.yml daneben (installation.md, „Bei einer Version bleiben").
+# Zwei Werte lassen sich in einer Datei .env neben dieser Datei setzen:
+#   MAXMQTT_PORT=3000       (Port der Oberfläche auf diesem Rechner; ohne Zeile 3000)
+#   TZ=Europe/Berlin        (Zeitzone; ohne Zeile Europe/Berlin)
+# Der erste Start legt im Volume maxmqtt-env die zwei Schlüssel des Dienstes an und nennt im Log
+# einen Einmal-Code, mit dem in der Oberfläche das Passwort gesetzt wird.
+name: maxmqtt
+services:
+  maxmqtt:
+    image: "ghcr.io/maxvelop/maxmqtt:8"
+    container_name: maxmqtt
+    restart: always
+    environment:
+      EINRICHTUNG_DIR: /app/env
+      DB_PATH: /app/data/mqtt-ui.db
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - maxmqtt-data:/app/data
+      - maxmqtt-env:/app/env
+    ports:
+      - "${MAXMQTT_PORT:-3000}:3000"   # Oberfläche (http)
+    mem_limit: 384m
+    memswap_limit: 384m
+    pids_limit: 128
+    stop_grace_period: 15s
+    init: true
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  maxmqtt-data:
+  maxmqtt-env:
